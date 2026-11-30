@@ -66,7 +66,8 @@
             if (log) console.log(message)
             if (typeof message !== 'string') message = String(message)
             const loader = document.querySelector('.initial-loader')
-            if (!loader || loader.dataset.error) return
+            // the app hid the loader: it loaded, later errors are not load errors
+            if (!loader || loader.dataset.error || window.pageLoaded) return
 
             const errorDiv = loader.querySelector('.initial-loader-error')
             const contentDiv = loader.querySelector('.initial-loader-content')
@@ -238,7 +239,7 @@
     <meta property="og:title" content="Minecraft Web Client" />
     <meta property="og:type" content="website" />
     <meta name="format-detection" content="telephone=no">
-  <meta charset="UTF-8"><link href="./static/css/99.354735fb.css" rel="stylesheet"><link href="./static/css/index.20f59d3a.css" rel="stylesheet"><link rel="manifest" crossorigin="anonymous" href="manifest.json"><link rel="favicon" href="favicon.png"><link rel="icon" type="image/png" href="favicon.png"><meta property="og:image" content="favicon.png"></head>
+  <meta charset="UTF-8"><link href="./static/css/972.d112c38a.css" rel="stylesheet"><link href="./static/css/index.5db9d6b0.css" rel="stylesheet"><link rel="manifest" crossorigin="anonymous" href="manifest.json"><link rel="favicon" href="favicon.png"><link rel="icon" type="image/png" href="favicon.png"><meta property="og:image" content="favicon.png"></head>
   <body>
     <!-- #game-ui is moved into the canvas as one panel during VR sessions, keep in-game UI inside it -->
     <div id="game-ui">
@@ -247,5 +248,5 @@
       <div id="ui-portals"></div>
     </div>
     <!-- inject script -->
-  <script defer src="./static/js/lib-polyfill.4d7556d0.js"></script><script defer src="./static/js/lib-react.2ae75c39.js"></script><script defer src="./static/js/596.adc7a877.js"></script><script defer src="./static/js/99.7b008503.js"></script><script defer src="./static/js/index.aa1045cb.js"></script></body>
+  <script defer src="./static/js/lib-polyfill.4d7556d0.js"></script><script defer src="./static/js/lib-react.2ae75c39.js"></script><script defer src="./static/js/749.55e2bbbc.js"></script><script defer src="./static/js/972.1c422250.js"></script><script defer src="./static/js/index.6d8c52f2.js"></script></body>
 </html>
