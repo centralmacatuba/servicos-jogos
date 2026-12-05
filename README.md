@@ -8,7 +8,7 @@ Este repositório centraliza os projetos de serviços e jogos da Central Macatub
 4. **Firebase Hosting** — cópia adicional publicada no projeto Firebase `centralmacatuba`.
 5. **GitHub Pages** — hospedagem estática complementar, com acesso individual aos projetos pelos links desta tabela.
 
-Os projetos mantidos diretamente neste repositório usam a branch `principal`. Os quatro projetos externos são forks independentes e usam a branch padrão de cada upstream (`master` para JSMinecraft e `main` para os demais). Durante o deploy do Firebase, eles são clonados temporariamente em `external-sites/`; não são copiados nem versionados neste monorepo.
+Os projetos mantidos diretamente neste repositório usam a branch `principal`. Os cinco projetos externos são forks independentes e usam a branch padrão de cada upstream (`master` para JSMinecraft e `main` para os demais). Durante o deploy do Firebase, eles são clonados temporariamente em `external-sites/`; não são copiados nem versionados neste monorepo.
 
 ## Projetos e links de acesso
 
@@ -33,7 +33,7 @@ Os projetos mantidos diretamente neste repositório usam a branch `principal`. O
 | Games Site | raiz de `games-site` | [Vercel](https://centralmacatuba-servicos-jogos-games-site.vercel.app) · [qzz.io](https://games-site.jogos.servicos.centralmacatuba.qzz.io) · [dpdns.org](https://games-site.jogos.servicos.centralmacatuba.dpdns.org) | [CF Pages](https://centralmacatuba-servicos-jogos-games-site.pages.dev) | [Netlify](https://centralmacatuba-servicos-jogos-games-site.netlify.app) | [Firebase](https://games-site.web.app) | [GH Pages](https://centralmacatuba.github.io/games-site/) |
 | Tunnel Rush Top Vaz | raiz de `tunnelrushtopvaz` | [Vercel](https://centralmacatuba-servicos-jogos-tunnelrushtopvaz.vercel.app) · [qzz.io](https://tunnelrushtopvaz.jogos.servicos.centralmacatuba.qzz.io) · [dpdns.org](https://tunnelrushtopvaz.jogos.servicos.centralmacatuba.dpdns.org) | [CF Pages](https://centralmacatuba-servicos-jogos-tunnelrushtopvaz.pages.dev) | [Netlify](https://centralmacatuba-servicos-jogos-tunnelrushtopvaz.netlify.app) | [Firebase](https://tunnelrush-game.web.app) | [GH Pages](https://centralmacatuba.github.io/tunnelrushtopvaz/) |
 | TGCOfficial | raiz de `tgcofficial` | [Vercel](https://centralmacatuba-servicos-jogos-tgcofficial.vercel.app) · [qzz.io](https://tgcofficial.jogos.servicos.centralmacatuba.qzz.io) · [dpdns.org](https://tgcofficial.jogos.servicos.centralmacatuba.dpdns.org) | [CF Pages](https://centralmacatuba-servicos-jogos-tgcofficial.pages.dev) | [Netlify](https://centralmacatuba-servicos-jogos-tgcofficial.netlify.app) | [Firebase](https://tgcofficial.web.app) | [GH Pages](https://centralmacatuba.github.io/tgcofficial/) |
-| GX-Launcher | raiz de `centralmacatuba/GX-Launcher` | [Vercel](https://centralmacatuba-servicos-jogos-gx-launcher-centralmacatuba.vercel.app) · [qzz.io](https://gx-launcher.jogos.servicos.centralmacatuba.qzz.io) · [dpdns.org](https://gx-launcher.jogos.servicos.centralmacatuba.dpdns.org) | [CF Pages](https://centralmacatuba-servicos-jogos-gx-launcher.pages.dev) | Pendente de provisionamento | [Firebase](https://gx-launcher.web.app) | [GH Pages](https://centralmacatuba.github.io/GX-Launcher/) |
+| GX-Launcher | raiz de `centralmacatuba/GX-Launcher` | [Vercel](https://centralmacatuba-servicos-jogos-gx-launcher-centralmacatuba.vercel.app) · [qzz.io](https://gx-launcher.jogos.servicos.centralmacatuba.qzz.io) · [dpdns.org](https://gx-launcher.jogos.servicos.centralmacatuba.dpdns.org) | [CF Pages](https://centralmacatuba-servicos-jogos-gx-launcher.pages.dev) | Pendente — nome solicitado já reservado na Netlify | [Firebase](https://gx-launcher.web.app) | [GH Pages](https://centralmacatuba.github.io/GX-Launcher/) |
 
 ## Deploys e sincronização
 
@@ -42,11 +42,11 @@ Os projetos mantidos diretamente neste repositório usam a branch `principal`. O
 - **Netlify:** projetos conectados ao GitHub, com deploy automático pela branch `main`.
 - **Firebase Hosting:** cópia publicada no projeto Firebase `centralmacatuba`.
 - **GitHub Pages:** hospedagem estática complementar, com os projetos publicados em caminhos individuais; os links de acesso correspondentes estão na tabela acima.
-- **GitHub Actions:** o workflow `.github/workflows/firebase-hosting.yml` publica os 20 targets definidos em `firebase.json` em cada push na `principal` e também pode ser executado manualmente. Os 15 sites internos usam diretórios deste repositório; os quatro sites externos são obtidos em checkouts temporários dos forks antes do deploy.
+- **GitHub Actions:** o workflow `.github/workflows/firebase-hosting.yml` publica os 20 targets definidos em `firebase.json` em cada push na `principal` e também pode ser executado manualmente. Os 15 sites internos usam diretórios deste repositório; os cinco sites externos são obtidos em checkouts temporários dos forks antes do deploy.
 
 Para habilitar o workflow, configure no repositório o segredo `FIREBASE_SERVICE_ACCOUNT_CENTRALMACATUBA` com o JSON de uma conta de serviço autorizada no projeto Firebase `centralmacatuba`. O deploy manual pelo Firebase CLI continua disponível.
 
-Para os 15 projetos internos, cada plataforma deve apontar para a pasta correspondente indicada na tabela. Os quatro projetos externos são publicados a partir da raiz dos respectivos forks, sem sincronizar arquivos para dentro do monorepo.
+Para os 15 projetos internos, cada plataforma deve apontar para a pasta correspondente indicada na tabela. Os cinco projetos externos são publicados a partir da raiz dos respectivos forks, sem sincronizar arquivos para dentro do monorepo.
 
 ## Repositórios originais
 
@@ -58,7 +58,7 @@ Para os 15 projetos internos, cada plataforma deve apontar para a pasta correspo
 | [tgcofficial](https://github.com/centralmacatuba/tgcofficial) | `centralmacatuba-servicos-jogos-tgcofficial` |
 | [GX-Launcher](https://github.com/centralmacatuba/GX-Launcher) (fork de [XENOTECH-X/GX-Launcher](https://github.com/XENOTECH-X/GX-Launcher)) | `centralmacatuba-servicos-jogos-gx-launcher` |
 
-### Sincronização dos quatro forks
+### Sincronização dos cinco forks
 
 O job `sync-forks` do workflow `.github/workflows/firebase-hosting.yml` mantém os forks alinhados aos respectivos upstreams sem sobrescrever alterações próprias:
 
@@ -73,7 +73,7 @@ O job `sync-forks` do workflow `.github/workflows/firebase-hosting.yml` mantém 
 - A sincronização usa a API oficial **Sync a fork** do GitHub, com atualização fast-forward/merge upstream. Não utiliza force push e não descarta commits próprios.
 - Cada fork é processado em job independente. Um conflito em um fork não impede a tentativa nos outros nem bloqueia o deploy dos sites.
 - Quando o GitHub não consegue sincronizar por divergência conflitante, o job daquele fork falha para permitir intervenção manual; nenhum histórico é sobrescrito.
-- Configure o segredo `FORKS_SYNC_TOKEN` no repositório `centralmacatuba/servicos-jogos`. Use um Fine-grained PAT limitado aos quatro forks, com **Contents: Read and write**. Não use um token com acesso amplo à conta.
+- Configure o segredo `FORKS_SYNC_TOKEN` no repositório `centralmacatuba/servicos-jogos`. Use um Fine-grained PAT limitado aos cinco forks, com **Contents: Read and write**. Não use um token com acesso amplo à conta.
 - O segredo `FIREBASE_SERVICE_ACCOUNT_CENTRALMACATUBA` continua necessário para autenticar o deploy no projeto Firebase.
 
 Na execução manual de `Deploy Firebase Hosting`, a opção `sync_forks` permite decidir se os forks serão sincronizados antes da publicação. O agendamento semanal sincroniza e, em seguida, publica os 19 sites.
