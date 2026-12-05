@@ -172,13 +172,13 @@
       ]
     },
     {
-      "target": "gx-launcher",
       "public": "external-sites/gx-launcher",
       "ignore": [
         "firebase.json",
         "**/.*",
         "**/node_modules/**"
-      ]
+      ],
+      "site": "gx-launcher"
     }
   ]
 }
