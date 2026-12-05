@@ -33,6 +33,7 @@ Os projetos mantidos diretamente neste repositório usam a branch `principal`. O
 | Games Site | raiz de `games-site` | [Vercel](https://centralmacatuba-servicos-jogos-games-site.vercel.app) · [qzz.io](https://games-site.jogos.servicos.centralmacatuba.qzz.io) · [dpdns.org](https://games-site.jogos.servicos.centralmacatuba.dpdns.org) | [CF Pages](https://centralmacatuba-servicos-jogos-games-site.pages.dev) | [Netlify](https://centralmacatuba-servicos-jogos-games-site.netlify.app) | [Firebase](https://games-site.web.app) | [GH Pages](https://centralmacatuba.github.io/games-site/) |
 | Tunnel Rush Top Vaz | raiz de `tunnelrushtopvaz` | [Vercel](https://centralmacatuba-servicos-jogos-tunnelrushtopvaz.vercel.app) · [qzz.io](https://tunnelrushtopvaz.jogos.servicos.centralmacatuba.qzz.io) · [dpdns.org](https://tunnelrushtopvaz.jogos.servicos.centralmacatuba.dpdns.org) | [CF Pages](https://centralmacatuba-servicos-jogos-tunnelrushtopvaz.pages.dev) | [Netlify](https://centralmacatuba-servicos-jogos-tunnelrushtopvaz.netlify.app) | [Firebase](https://tunnelrush-game.web.app) | [GH Pages](https://centralmacatuba.github.io/tunnelrushtopvaz/) |
 | TGCOfficial | raiz de `tgcofficial` | [Vercel](https://centralmacatuba-servicos-jogos-tgcofficial.vercel.app) · [qzz.io](https://tgcofficial.jogos.servicos.centralmacatuba.qzz.io) · [dpdns.org](https://tgcofficial.jogos.servicos.centralmacatuba.dpdns.org) | [CF Pages](https://centralmacatuba-servicos-jogos-tgcofficial.pages.dev) | [Netlify](https://centralmacatuba-servicos-jogos-tgcofficial.netlify.app) | [Firebase](https://tgcofficial.web.app) | [GH Pages](https://centralmacatuba.github.io/tgcofficial/) |
+| GX-Launcher | raiz de `centralmacatuba/GX-Launcher` | [Vercel](https://centralmacatuba-servicos-jogos-gx-launcher-centralmacatuba.vercel.app) · [qzz.io](https://gx-launcher.jogos.servicos.centralmacatuba.qzz.io) · [dpdns.org](https://gx-launcher.jogos.servicos.centralmacatuba.dpdns.org) | [CF Pages](https://centralmacatuba-servicos-jogos-gx-launcher.pages.dev) | Pendente de provisionamento | [Firebase](https://gx-launcher.web.app) | [GH Pages](https://centralmacatuba.github.io/GX-Launcher/) |
 
 ## Deploys e sincronização
 
@@ -41,7 +42,7 @@ Os projetos mantidos diretamente neste repositório usam a branch `principal`. O
 - **Netlify:** projetos conectados ao GitHub, com deploy automático pela branch `main`.
 - **Firebase Hosting:** cópia publicada no projeto Firebase `centralmacatuba`.
 - **GitHub Pages:** hospedagem estática complementar, com os projetos publicados em caminhos individuais; os links de acesso correspondentes estão na tabela acima.
-- **GitHub Actions:** o workflow `.github/workflows/firebase-hosting.yml` publica os 19 targets definidos em `firebase.json` em cada push na `principal` e também pode ser executado manualmente. Os 15 sites internos usam diretórios deste repositório; os quatro sites externos são obtidos em checkouts temporários dos forks antes do deploy.
+- **GitHub Actions:** o workflow `.github/workflows/firebase-hosting.yml` publica os 20 targets definidos em `firebase.json` em cada push na `principal` e também pode ser executado manualmente. Os 15 sites internos usam diretórios deste repositório; os quatro sites externos são obtidos em checkouts temporários dos forks antes do deploy.
 
 Para habilitar o workflow, configure no repositório o segredo `FIREBASE_SERVICE_ACCOUNT_CENTRALMACATUBA` com o JSON de uma conta de serviço autorizada no projeto Firebase `centralmacatuba`. O deploy manual pelo Firebase CLI continua disponível.
 
@@ -55,6 +56,7 @@ Para os 15 projetos internos, cada plataforma deve apontar para a pasta correspo
 | [games-site](https://github.com/centralmacatuba/games-site) | `centralmacatuba-servicos-jogos-games-site` |
 | [tunnelrushtopvaz](https://github.com/centralmacatuba/tunnelrushtopvaz) | `centralmacatuba-servicos-jogos-tunnelrushtopvaz` |
 | [tgcofficial](https://github.com/centralmacatuba/tgcofficial) | `centralmacatuba-servicos-jogos-tgcofficial` |
+| [GX-Launcher](https://github.com/centralmacatuba/GX-Launcher) (fork de [XENOTECH-X/GX-Launcher](https://github.com/XENOTECH-X/GX-Launcher)) | `centralmacatuba-servicos-jogos-gx-launcher` |
 
 ### Sincronização dos quatro forks
 
