@@ -33,7 +33,7 @@ Os projetos mantidos diretamente neste repositório usam a branch `principal`. O
 | Games Site | raiz de `games-site` | [Vercel](https://centralmacatuba-servicos-jogos-games-site.vercel.app) · [qzz.io](https://games-site.jogos.servicos.centralmacatuba.qzz.io) · [dpdns.org](https://games-site.jogos.servicos.centralmacatuba.dpdns.org) | [CF Pages](https://centralmacatuba-servicos-jogos-games-site.pages.dev) | [Netlify](https://centralmacatuba-servicos-jogos-games-site.netlify.app) | [Firebase](https://games-site.web.app) | [GH Pages](https://centralmacatuba.github.io/games-site/) |
 | Tunnel Rush Top Vaz | raiz de `tunnelrushtopvaz` | [Vercel](https://centralmacatuba-servicos-jogos-tunnelrushtopvaz.vercel.app) · [qzz.io](https://tunnelrushtopvaz.jogos.servicos.centralmacatuba.qzz.io) · [dpdns.org](https://tunnelrushtopvaz.jogos.servicos.centralmacatuba.dpdns.org) | [CF Pages](https://centralmacatuba-servicos-jogos-tunnelrushtopvaz.pages.dev) | [Netlify](https://centralmacatuba-servicos-jogos-tunnelrushtopvaz.netlify.app) | [Firebase](https://tunnelrush-game.web.app) | [GH Pages](https://centralmacatuba.github.io/tunnelrushtopvaz/) |
 | TGCOfficial | raiz de `tgcofficial` | [Vercel](https://centralmacatuba-servicos-jogos-tgcofficial.vercel.app) · [qzz.io](https://tgcofficial.jogos.servicos.centralmacatuba.qzz.io) · [dpdns.org](https://tgcofficial.jogos.servicos.centralmacatuba.dpdns.org) | [CF Pages](https://centralmacatuba-servicos-jogos-tgcofficial.pages.dev) | [Netlify](https://centralmacatuba-servicos-jogos-tgcofficial.netlify.app) | [Firebase](https://tgcofficial.web.app) | [GH Pages](https://centralmacatuba.github.io/tgcofficial/) |
-| GX-Launcher | raiz de `centralmacatuba/GX-Launcher` | [Vercel](https://centralmacatuba-servicos-jogos-gx-launcher-centralmacatuba.vercel.app) · [qzz.io](https://gx-launcher.jogos.servicos.centralmacatuba.qzz.io) · [dpdns.org](https://gx-launcher.jogos.servicos.centralmacatuba.dpdns.org) | [CF Pages](https://centralmacatuba-servicos-jogos-gx-launcher.pages.dev) | Pendente — nome solicitado já reservado na Netlify | [Firebase](https://gx-launcher.web.app) | [GH Pages](https://centralmacatuba.github.io/GX-Launcher/) |
+| GX-Launcher | raiz de `centralmacatuba/GX-Launcher` | [Vercel](https://centralmacatuba-servicos-jogos-gx-launcher-centralmacatuba.vercel.app) · [qzz.io](https://gx-launcher.jogos.servicos.centralmacatuba.qzz.io) · [dpdns.org](https://gx-launcher.jogos.servicos.centralmacatuba.dpdns.org) | [CF Pages](https://centralmacatuba-servicos-jogos-gx-launcher.pages.dev) | Pendente — indisponível para criação no momento; nenhum projeto foi criado na Netlify | [Firebase](https://gx-launcher.web.app) | [GH Pages](https://centralmacatuba.github.io/GX-Launcher/) |
 
 ## Deploys e sincronização
 
@@ -42,11 +42,23 @@ Os projetos mantidos diretamente neste repositório usam a branch `principal`. O
 - **Netlify:** projetos conectados ao GitHub, com deploy automático pela branch `main`.
 - **Firebase Hosting:** cópia publicada no projeto Firebase `centralmacatuba`.
 - **GitHub Pages:** hospedagem estática complementar, com os projetos publicados em caminhos individuais; os links de acesso correspondentes estão na tabela acima.
-- **GitHub Actions:** o workflow `.github/workflows/firebase-hosting.yml` publica os 20 targets definidos em `firebase.json` em cada push na `principal` e também pode ser executado manualmente. Os 15 sites internos usam diretórios deste repositório; os cinco sites externos são obtidos em checkouts temporários dos forks antes do deploy.
+- **GitHub Actions:** o workflow `.github/workflows/firebase-hosting.yml` publica os 20 sites definidos em `firebase.json` em cada push na `principal` e também permite deploy manual. Os 15 sites internos são publicados primeiro; cada um dos cinco sites externos é obtido em checkout temporário e implantado separadamente, para que a falha de um fork não bloqueie os demais.
 
-Para habilitar o workflow, configure no repositório o segredo `FIREBASE_SERVICE_ACCOUNT_CENTRALMACATUBA` com o JSON de uma conta de serviço autorizada no projeto Firebase `centralmacatuba`. O deploy manual pelo Firebase CLI continua disponível.
+Para habilitar o workflow, configure no repositório o segredo `FIREBASE_SERVICE_ACCOUNT_CENTRALMACATUBA` com o JSON de uma conta de serviço autorizada no projeto Firebase `centralmacatuba`. No disparo manual pela branch `principal`, `sync_forks=true` sincroniza os forks e **não faz deploy**; revise os commits resultantes antes de executar novamente com `sync_forks=false`, que publica o estado atual. Pushes na branch `principal` continuam publicando automaticamente.
 
-Para os 15 projetos internos, cada plataforma deve apontar para a pasta correspondente indicada na tabela. Os cinco projetos externos são publicados a partir da raiz dos respectivos forks, sem sincronizar arquivos para dentro do monorepo.
+Para os 15 projetos internos, cada plataforma deve apontar para a pasta correspondente indicada na tabela. Os cinco projetos externos são publicados a partir da raiz dos respectivos forks, sem sincronizar arquivos para dentro do monorepo. A implantação manual local de todos os 20 sites exige preencher primeiro os cinco diretórios externos:
+
+```bash
+mkdir -p external-sites
+git clone --depth 1 --branch master https://github.com/centralmacatuba/jsminecraft.git external-sites/jsminecraft
+git clone --depth 1 --branch main https://github.com/centralmacatuba/games-site.git external-sites/games-site
+git clone --depth 1 --branch main https://github.com/centralmacatuba/tunnelrushtopvaz.git external-sites/tunnelrushtopvaz
+git clone --depth 1 --branch main https://github.com/centralmacatuba/tgcofficial.git external-sites/tgcofficial
+git clone --depth 1 --branch main https://github.com/centralmacatuba/GX-Launcher.git external-sites/gx-launcher
+firebase deploy --only hosting --project centralmacatuba
+```
+
+Se os diretórios já existirem, atualize-os para as branches listadas na tabela antes do deploy.
 
 ## Repositórios originais
 
@@ -68,15 +80,16 @@ O job `sync-forks` do workflow `.github/workflows/firebase-hosting.yml` mantém 
 | [centralmacatuba/games-site](https://github.com/centralmacatuba/games-site) | [games-site/games-site.github.io](https://github.com/games-site/games-site.github.io) | `main` |
 | [centralmacatuba/tunnelrushtopvaz](https://github.com/centralmacatuba/tunnelrushtopvaz) | [tunnelrushtopvaz/tunnelrushtopvaz.github.io](https://github.com/tunnelrushtopvaz/tunnelrushtopvaz.github.io) | `main` |
 | [centralmacatuba/tgcofficial](https://github.com/centralmacatuba/tgcofficial) | [lolimcools/tgcofficial.github.io](https://github.com/lolimcools/tgcofficial.github.io) | `main` |
+| [centralmacatuba/GX-Launcher](https://github.com/centralmacatuba/GX-Launcher) | [XENOTECH-X/GX-Launcher](https://github.com/XENOTECH-X/GX-Launcher) | `main` |
 
-- A sincronização é agendada semanalmente e também pode ser solicitada na execução manual do workflow de deploy.
+- A sincronização é exclusivamente manual pelo workflow, usando `sync_forks=true`. Não há sincronização agendada: isso evita incorporar e publicar alterações upstream sem revisão humana.
 - A sincronização usa a API oficial **Sync a fork** do GitHub, com atualização fast-forward/merge upstream. Não utiliza force push e não descarta commits próprios.
-- Cada fork é processado em job independente. Um conflito em um fork não impede a tentativa nos outros nem bloqueia o deploy dos sites.
+- Cada fork é processado em job independente. Um conflito em um fork não impede a tentativa nos outros. A sincronização não inicia o deploy do Firebase; após revisar as alterações, execute separadamente o workflow com `sync_forks=false`.
 - Quando o GitHub não consegue sincronizar por divergência conflitante, o job daquele fork falha para permitir intervenção manual; nenhum histórico é sobrescrito.
 - Configure o segredo `FORKS_SYNC_TOKEN` no repositório `centralmacatuba/servicos-jogos`. Use um Fine-grained PAT limitado aos cinco forks, com **Contents: Read and write**. Não use um token com acesso amplo à conta.
 - O segredo `FIREBASE_SERVICE_ACCOUNT_CENTRALMACATUBA` continua necessário para autenticar o deploy no projeto Firebase.
 
-Na execução manual de `Deploy Firebase Hosting`, a opção `sync_forks` permite decidir se os forks serão sincronizados antes da publicação. O agendamento semanal sincroniza e, em seguida, publica os 19 sites.
+Na execução manual de `Deploy Firebase Hosting`, selecione a branch `principal`. Com `sync_forks=true`, somente os forks são sincronizados. Depois de revisar os commits nos cinco repositórios, execute novamente com `sync_forks=false` para publicar. A sincronização não publica automaticamente os sites Firebase.
 
 ## Observações
 
