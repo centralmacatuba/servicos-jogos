@@ -83,6 +83,7 @@ O job `sync-forks` do workflow `.github/workflows/firebase-hosting.yml` mantém 
 | [centralmacatuba/GX-Launcher](https://github.com/centralmacatuba/GX-Launcher) | [XENOTECH-X/GX-Launcher](https://github.com/XENOTECH-X/GX-Launcher) | `main` |
 
 - A sincronização é exclusivamente manual pelo workflow, usando `sync_forks=true`. Não há sincronização agendada: isso evita incorporar e publicar alterações upstream sem revisão humana.
+- Atenção: a sincronização atualiza diretamente a branch padrão de cada fork. Plataformas externas conectadas a essas branches (por exemplo, Vercel, Cloudflare Pages ou Netlify) podem iniciar seus próprios deploys automáticos. Para exigir revisão antes de qualquer publicação externa, desative o deploy automático nesses projetos ou use uma branch de publicação separada.
 - A sincronização usa a API oficial **Sync a fork** do GitHub, com atualização fast-forward/merge upstream. Não utiliza force push e não descarta commits próprios.
 - Cada fork é processado em job independente. Um conflito em um fork não impede a tentativa nos outros. A sincronização não inicia o deploy do Firebase; após revisar as alterações, execute separadamente o workflow com `sync_forks=false`.
 - Quando o GitHub não consegue sincronizar por divergência conflitante, o job daquele fork falha para permitir intervenção manual; nenhum histórico é sobrescrito.
