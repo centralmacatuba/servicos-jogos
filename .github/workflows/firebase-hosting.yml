@@ -130,6 +130,7 @@ jobs:
         run: npm install --global firebase-tools@14.12.1
 
       - name: Validate Firebase configuration and available content
+        id: validate-firebase
         shell: bash
         run: |
           node <<'NODE'
@@ -188,23 +189,23 @@ jobs:
           --non-interactive
 
       - name: Deploy JSMinecraft fork
-        if: hashFiles('external-sites/jsminecraft/index.html') != ''
+        if: always() && steps.validate-firebase.outcome == 'success' && hashFiles('external-sites/jsminecraft/index.html') != ''
         run: firebase deploy --only hosting:jsminecraft --project centralmacatuba --non-interactive
 
       - name: Deploy Games Site fork
-        if: hashFiles('external-sites/games-site/index.html') != ''
+        if: always() && steps.validate-firebase.outcome == 'success' && hashFiles('external-sites/games-site/index.html') != ''
         run: firebase deploy --only hosting:games-site --project centralmacatuba --non-interactive
 
       - name: Deploy Tunnel Rush Top Vaz fork
-        if: hashFiles('external-sites/tunnelrushtopvaz/index.html') != ''
+        if: always() && steps.validate-firebase.outcome == 'success' && hashFiles('external-sites/tunnelrushtopvaz/index.html') != ''
         run: firebase deploy --only hosting:tunnelrush-game --project centralmacatuba --non-interactive
 
       - name: Deploy TGCOfficial fork
-        if: hashFiles('external-sites/tgcofficial/index.html') != ''
+        if: always() && steps.validate-firebase.outcome == 'success' && hashFiles('external-sites/tgcofficial/index.html') != ''
         run: firebase deploy --only hosting:tgcofficial --project centralmacatuba --non-interactive
 
       - name: Deploy GX-Launcher fork
-        if: hashFiles('external-sites/gx-launcher/index.html') != ''
+        if: always() && steps.validate-firebase.outcome == 'success' && hashFiles('external-sites/gx-launcher/index.html') != ''
         run: firebase deploy --only hosting:gx-launcher --project centralmacatuba --non-interactive
 
       - name: Report unavailable external sites
