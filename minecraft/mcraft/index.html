@@ -104,6 +104,7 @@
       border: 1px solid var(--line);
     }
     .icon img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .icon-mark { color: var(--cyan); font-size: 1.05rem; font-weight: 900; letter-spacing: -.06em; }
     .service h3 { margin: 0; font-size: 1.08rem; }
     .service p { margin: 0; color: var(--muted); font-size: .94rem; }
     .service a { display: inline-block; margin-top: 12px; color: var(--cyan); font-size: .86rem; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
@@ -174,8 +175,8 @@
         <div class="label">Por trás do jogo</div>
         <h2 class="section-title" id="services-title">Serviços da Central Macatuba</h2>
         <p class="section-desc">
-          Quatro componentes hospedados pela Central Macatuba ajudam a oferecer mapas,
-          multiplayer e recursos visuais ao Mcraft.
+          Oito serviços e componentes da Central Macatuba oferecem mapas, multiplayer,
+          catálogo de mods, descoberta de proxies, voz e recursos visuais ao Mcraft.
         </p>
       </div>
 
@@ -214,6 +215,42 @@
           </div>
           <p>Intermedia de forma restrita o carregamento de texturas do Minecraft, ajudando o cliente a exibir elementos visuais dos jogadores.</p>
           <a href="https://texture.proxy.mcraft.centralmacatuba.qzz.io/" rel="noopener">texture.proxy.mcraft.centralmacatuba.qzz.io</a>
+        </article>
+
+        <article class="service">
+          <div class="service-top">
+            <span class="icon icon-mark" aria-hidden="true">✦</span>
+            <h3>Mcraft Mods</h3>
+          </div>
+          <p>Catálogo para descobrir modificações do Minecraft Web Client. Apresenta metadados e links para as fontes originais, sem hospedar ou redistribuir os mods.</p>
+          <a href="https://mods.mcraft.centralmacatuba.qzz.io/" rel="noopener">Explorar catálogo de mods ↗</a>
+        </article>
+
+        <article class="service">
+          <div class="service-top">
+            <span class="icon icon-mark" aria-hidden="true">⇄</span>
+            <h3>Mcraft Signal</h3>
+          </div>
+          <p>Recebe heartbeats autenticados de instâncias MWC Proxy e encaminha os dados ao Proxy Registry. O protocolo legado permanece desabilitado por padrão.</p>
+          <a href="https://signal.mcraft.centralmacatuba.qzz.io/health" rel="noopener">Verificar serviço Signal ↗</a>
+        </article>
+
+        <article class="service">
+          <div class="service-top">
+            <span class="icon icon-mark" aria-hidden="true">⌘</span>
+            <h3>Mcraft Network</h3>
+          </div>
+          <p>Diretório público para descobrir proxies MWC e painel de proprietários integrado ao CM ID. Não transporta o tráfego do jogo: a conexão é feita diretamente ao proxy escolhido.</p>
+          <a href="https://network.mcraft.centralmacatuba.qzz.io/" rel="noopener">Abrir diretório de proxies ↗</a>
+        </article>
+
+        <article class="service">
+          <div class="service-top">
+            <span class="icon icon-mark" aria-hidden="true">♫</span>
+            <h3>Mcraft Voice Chat</h3>
+          </div>
+          <p>Backend privado de voz para o plugin Paper: autentica servidores, emite tokens LiveKit e aplica políticas persistentes de admissão e moderação.</p>
+          <a href="https://github.com/centralmacatuba/mcraft-voice-chat" rel="noopener">Conhecer o plugin Paper ↗</a>
         </article>
       </div>
     </section>
