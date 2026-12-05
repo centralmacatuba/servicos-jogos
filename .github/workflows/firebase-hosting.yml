@@ -4,12 +4,10 @@ on:
   push:
     branches:
       - principal
-  schedule:
-    - cron: "23 7 * * 1"
   workflow_dispatch:
     inputs:
       sync_forks:
-        description: Synchronize the five forks with their upstreams before deploying
+        description: Synchronize the five forks only (review their updates before deploying)
         required: true
         type: boolean
         default: true
@@ -17,14 +15,16 @@ on:
 permissions:
   contents: read
 
+# All runs that can publish to the same Firebase project share one lock,
+# regardless of the branch that triggered the workflow.
 concurrency:
-  group: firebase-hosting-${{ github.ref }}
+  group: firebase-hosting-production
   cancel-in-progress: false
 
 jobs:
   sync-forks:
-    name: Synchronize fork
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.sync_forks)
+    name: Synchronize fork (manual, no deployment)
+    if: github.event_name == 'workflow_dispatch' && inputs.sync_forks && github.ref == 'refs/heads/principal'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -46,7 +46,7 @@ jobs:
           FORKS_SYNC_TOKEN: ${{ secrets.FORKS_SYNC_TOKEN }}
         run: |
           if [ -z "$FORKS_SYNC_TOKEN" ]; then
-            echo "::error::Configure the FORKS_SYNC_TOKEN secret with Contents: Read and write access to the five fork repositories."
+            echo "::error::Configure FORKS_SYNC_TOKEN with Contents: Read and write access to the five fork repositories."
             exit 1
           fi
 
@@ -59,15 +59,16 @@ jobs:
           gh api --method POST "repos/$REPOSITORY/merge-upstream" --field branch="$BRANCH"
 
   deploy:
-    name: Deploy all 20 Firebase Hosting sites
-    needs: sync-forks
-    if: always() && (needs.sync-forks.result == 'success' || needs.sync-forks.result == 'skipped' || needs.sync-forks.result == 'failure')
+    name: Deploy 20 Firebase Hosting sites
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.sync_forks && github.ref == 'refs/heads/principal')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout services repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Checkout JSMinecraft fork
+        id: checkout-jsminecraft
+        continue-on-error: true
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: centralmacatuba/jsminecraft
@@ -76,6 +77,8 @@ jobs:
           persist-credentials: false
 
       - name: Checkout Games Site fork
+        id: checkout-games-site
+        continue-on-error: true
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: centralmacatuba/games-site
@@ -84,6 +87,8 @@ jobs:
           persist-credentials: false
 
       - name: Checkout Tunnel Rush Top Vaz fork
+        id: checkout-tunnelrush
+        continue-on-error: true
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: centralmacatuba/tunnelrushtopvaz
@@ -92,6 +97,8 @@ jobs:
           persist-credentials: false
 
       - name: Checkout TGCOfficial fork
+        id: checkout-tgcofficial
+        continue-on-error: true
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: centralmacatuba/tgcofficial
@@ -100,6 +107,8 @@ jobs:
           persist-credentials: false
 
       - name: Checkout GX-Launcher fork
+        id: checkout-gx-launcher
+        continue-on-error: true
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           repository: centralmacatuba/GX-Launcher
@@ -120,42 +129,100 @@ jobs:
       - name: Install Firebase CLI
         run: npm install --global firebase-tools@14.12.1
 
-      - name: Validate Firebase configuration
+      - name: Validate Firebase configuration and available content
+        shell: bash
         run: |
           node <<'NODE'
           const fs = require('node:fs');
-          const config = require('./firebase.json');
-          const firebase = require('./.firebaserc');
+
+          const config = JSON.parse(fs.readFileSync('firebase.json', 'utf8'));
+          const firebase = JSON.parse(fs.readFileSync('.firebaserc', 'utf8'));
           const hosting = config.hosting ?? [];
-          const targets = new Set();
+          const ids = new Set();
+          const externalRoots = new Set([
+            'external-sites/jsminecraft',
+            'external-sites/games-site',
+            'external-sites/tunnelrushtopvaz',
+            'external-sites/tgcofficial',
+            'external-sites/gx-launcher',
+          ]);
 
           if (hosting.length !== 20) {
-            throw new Error(`Expected 20 Hosting targets, found ${hosting.length}`);
+            throw new Error(`Expected 20 Hosting sites, found ${hosting.length}`);
           }
 
           for (const site of hosting) {
             const siteId = site.target ?? site.site;
-            if (!siteId || targets.has(siteId)) {
+            if (typeof siteId !== 'string' || !siteId.trim() || ids.has(siteId)) {
               throw new Error(`Missing or duplicate Hosting target/site ID: ${siteId}`);
             }
-            targets.add(siteId);
-
-            if (!fs.existsSync(`${site.public}/index.html`)) {
-              throw new Error(`Missing ${site.public}/index.html for target ${site.target}`);
-            }
+            ids.add(siteId);
 
             if (site.target) {
-              const mappedSites = firebase.targets?.centralmacatuba?.hosting?.[site.target] ?? [];
-              if (mappedSites.length !== 1 || mappedSites[0] !== site.target) {
+              const mapped = firebase.targets?.centralmacatuba?.hosting?.[site.target] ?? [];
+              if (mapped.length !== 1 || mapped[0] !== site.target) {
                 throw new Error(`Invalid .firebaserc mapping for target ${site.target}`);
               }
-            } else if (typeof site.site !== 'string' || !site.site.trim()) {
-              throw new Error('A direct Hosting site ID is required when no target is configured.');
+            }
+
+            const indexFile = `${site.public}/index.html`;
+            if (externalRoots.has(site.public)) {
+              if (fs.existsSync(indexFile)) {
+                console.log(`External site available: ${siteId}`);
+              } else {
+                console.warn(`External site unavailable; its deployment will be skipped: ${siteId} (${indexFile})`);
+              }
+            } else if (!fs.existsSync(indexFile)) {
+              throw new Error(`Missing internal site entry point: ${indexFile}`);
             }
           }
 
-          console.log(`Validated ${hosting.length} Firebase Hosting targets, directories, and target mappings.`);
+          console.log(`Validated ${hosting.length} Firebase Hosting configurations and all internal site entry points.`);
           NODE
 
-      - name: Deploy all Hosting targets
-        run: firebase deploy --only hosting --project centralmacatuba --non-interactive
+      - name: Deploy the 15 internal sites
+        run: >-
+          firebase deploy
+          --only hosting:amplerlauncher,hosting:astra-game-e0382,hosting:classicube,hosting:eaglercraft-site,hosting:eaglercraft-dev,hosting:eaglercraft-ir,hosting:koneclient,hosting:mcraft,hosting:pixel-game-c088a,hosting:scratch-game-b4d70,hosting:webwasm,hosting:tabuleiros,hosting:verdade-desafio-game,hosting:brincadeiras,hosting:uno-game
+          --project centralmacatuba
+          --non-interactive
+
+      - name: Deploy JSMinecraft fork
+        if: hashFiles('external-sites/jsminecraft/index.html') != ''
+        run: firebase deploy --only hosting:jsminecraft --project centralmacatuba --non-interactive
+
+      - name: Deploy Games Site fork
+        if: hashFiles('external-sites/games-site/index.html') != ''
+        run: firebase deploy --only hosting:games-site --project centralmacatuba --non-interactive
+
+      - name: Deploy Tunnel Rush Top Vaz fork
+        if: hashFiles('external-sites/tunnelrushtopvaz/index.html') != ''
+        run: firebase deploy --only hosting:tunnelrush-game --project centralmacatuba --non-interactive
+
+      - name: Deploy TGCOfficial fork
+        if: hashFiles('external-sites/tgcofficial/index.html') != ''
+        run: firebase deploy --only hosting:tgcofficial --project centralmacatuba --non-interactive
+
+      - name: Deploy GX-Launcher fork
+        if: hashFiles('external-sites/gx-launcher/index.html') != ''
+        run: firebase deploy --only hosting:gx-launcher --project centralmacatuba --non-interactive
+
+      - name: Report unavailable external sites
+        if: always()
+        env:
+          JSMINECRAFT: ${{ steps.checkout-jsminecraft.outcome }}
+          GAMES_SITE: ${{ steps.checkout-games-site.outcome }}
+          TUNNELRUSH: ${{ steps.checkout-tunnelrush.outcome }}
+          TGCOFFICIAL: ${{ steps.checkout-tgcofficial.outcome }}
+          GX_LAUNCHER: ${{ steps.checkout-gx-launcher.outcome }}
+        run: |
+          {
+            echo "### External Firebase Hosting checkouts"
+            echo "| Fork | Checkout |"
+            echo "|---|---|"
+            echo "| JSMinecraft | $JSMINECRAFT |"
+            echo "| Games Site | $GAMES_SITE |"
+            echo "| Tunnel Rush Top Vaz | $TUNNELRUSH |"
+            echo "| TGCOfficial | $TGCOFFICIAL |"
+            echo "| GX-Launcher | $GX_LAUNCHER |"
+          } >> "$GITHUB_STEP_SUMMARY"
