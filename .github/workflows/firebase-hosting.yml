@@ -134,18 +134,23 @@ jobs:
           }
 
           for (const site of hosting) {
-            if (!site.target || targets.has(site.target)) {
-              throw new Error(`Missing or duplicate Hosting target: ${site.target}`);
+            const siteId = site.target ?? site.site;
+            if (!siteId || targets.has(siteId)) {
+              throw new Error(`Missing or duplicate Hosting target/site ID: ${siteId}`);
             }
-            targets.add(site.target);
+            targets.add(siteId);
 
             if (!fs.existsSync(`${site.public}/index.html`)) {
               throw new Error(`Missing ${site.public}/index.html for target ${site.target}`);
             }
 
-            const mappedSites = firebase.targets?.centralmacatuba?.hosting?.[site.target] ?? [];
-            if (mappedSites.length !== 1 || mappedSites[0] !== site.target) {
-              throw new Error(`Invalid .firebaserc mapping for target ${site.target}`);
+            if (site.target) {
+              const mappedSites = firebase.targets?.centralmacatuba?.hosting?.[site.target] ?? [];
+              if (mappedSites.length !== 1 || mappedSites[0] !== site.target) {
+                throw new Error(`Invalid .firebaserc mapping for target ${site.target}`);
+              }
+            } else if (typeof site.site !== 'string' || !site.site.trim()) {
+              throw new Error('A direct Hosting site ID is required when no target is configured.');
             }
           }
 
