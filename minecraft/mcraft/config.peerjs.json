@@ -2,8 +2,8 @@
   "version": 1,
   "defaultHost": "<from-proxy>",
   "defaultProxy": "https://proxy.mcraft.fun",
-  "peerJsServer": "wss://p2p.mcraft.fun",
-  "peerJsServerFallback": "wss://p2p-peerjs.mcraft.centralmacatuba.qzz.io/p2p",
+  "peerJsServer": "p2p.mcraft.fun",
+  "peerJsServerFallback": "p2p-peerjs.mcraft.centralmacatuba.qzz.io/p2p",
   "promoteServers": [
     {
       "ip": "wss://mcraft.centralmacatuba.qzz.io",
