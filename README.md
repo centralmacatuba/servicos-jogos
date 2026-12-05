@@ -58,7 +58,7 @@ Para os 15 projetos internos, cada plataforma deve apontar para a pasta correspo
 
 ### Sincronização dos quatro forks
 
-O workflow `.github/workflows/sync-forks.yml` mantém os forks alinhados aos respectivos upstreams sem sobrescrever alterações próprias:
+O job `sync-forks` do workflow `.github/workflows/firebase-hosting.yml` mantém os forks alinhados aos respectivos upstreams sem sobrescrever alterações próprias:
 
 | Fork | Upstream | Branch |
 |---|---|---|
