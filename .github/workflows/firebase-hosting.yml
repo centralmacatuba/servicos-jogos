@@ -112,10 +112,35 @@ jobs:
 
       - name: Validate Firebase configuration
         run: |
-          node -e "const c=require('./firebase.json'); if(c.hosting.length!==19) throw new Error('Expected 19 Hosting targets, got '+c.hosting.length); console.log('Validated '+c.hosting.length+' Hosting targets')"
-          for path in external-sites/jsminecraft external-sites/games-site external-sites/tunnelrushtopvaz external-sites/tgcofficial; do
-            test -f "$path/index.html" || { echo "::error::Missing $path/index.html"; exit 1; }
-          done
+          node <<'NODE'
+          const fs = require('node:fs');
+          const config = require('./firebase.json');
+          const firebase = require('./.firebaserc');
+          const hosting = config.hosting ?? [];
+          const targets = new Set();
+
+          if (hosting.length !== 19) {
+            throw new Error(`Expected 19 Hosting targets, found ${hosting.length}`);
+          }
+
+          for (const site of hosting) {
+            if (!site.target || targets.has(site.target)) {
+              throw new Error(`Missing or duplicate Hosting target: ${site.target}`);
+            }
+            targets.add(site.target);
+
+            if (!fs.existsSync(`${site.public}/index.html`)) {
+              throw new Error(`Missing ${site.public}/index.html for target ${site.target}`);
+            }
+
+            const mappedSites = firebase.targets?.centralmacatuba?.hosting?.[site.target] ?? [];
+            if (mappedSites.length !== 1 || mappedSites[0] !== site.target) {
+              throw new Error(`Invalid .firebaserc mapping for target ${site.target}`);
+            }
+          }
+
+          console.log(`Validated ${hosting.length} Firebase Hosting targets, directories, and target mappings.`);
+          NODE
 
       - name: Deploy all Hosting targets
         run: firebase deploy --only hosting --project centralmacatuba --non-interactive
