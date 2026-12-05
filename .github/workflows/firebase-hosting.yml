@@ -46,7 +46,7 @@ jobs:
           FORKS_SYNC_TOKEN: ${{ secrets.FORKS_SYNC_TOKEN }}
         run: |
           if [ -z "$FORKS_SYNC_TOKEN" ]; then
-            echo "::error::Configure the FORKS_SYNC_TOKEN secret with Contents: Read and write access to the four fork repositories."
+            echo "::error::Configure the FORKS_SYNC_TOKEN secret with Contents: Read and write access to the five fork repositories."
             exit 1
           fi
 
