@@ -174,15 +174,15 @@
         <div class="label">Por trás do jogo</div>
         <h2 class="section-title" id="services-title">Serviços da Central Macatuba</h2>
         <p class="section-desc">
-          Quatro componentes hospedados pela Central Macatuba ajudam a oferecer mapas,
-          multiplayer e recursos visuais ao Mcraft.
+          Oito serviços e componentes da Central Macatuba oferecem mapas, multiplayer,
+          catálogo de mods, descoberta de proxies, voz e recursos visuais ao Mcraft.
         </p>
       </div>
 
       <div class="services">
         <article class="service">
           <div class="service-top">
-            <span class="icon"><img src="https://cdn.r2.centralmacatuba.qzz.io/ARQUIVOS/IMAGENS/MCRAFT/MAPS/logo_pequeno.png" alt="" loading="lazy" width="44" height="44"></span>
+            <span class="icon"><img src="https://cdn.centralmacatuba.qzz.io/ARQUIVOS/IMAGENS/MCRAFT/MAPS/logo_pequeno.png" alt="" loading="lazy" width="44" height="44"></span>
             <h3>Mcraft Maps</h3>
           </div>
           <p>Catálogo de mundos e mapas para descobrir novas experiências e abrir conteúdos diretamente no cliente.</p>
@@ -191,7 +191,7 @@
 
         <article class="service">
           <div class="service-top">
-            <span class="icon"><img src="https://cdn.r2.centralmacatuba.qzz.io/ARQUIVOS/IMAGENS/MCRAFT/P2P/logo_pequeno.png" alt="" loading="lazy" width="44" height="44"></span>
+            <span class="icon"><img src="https://cdn.centralmacatuba.qzz.io/ARQUIVOS/IMAGENS/MCRAFT/P2P/logo_pequeno.png" alt="" loading="lazy" width="44" height="44"></span>
             <h3>Relay multiplayer Trystero</h3>
           </div>
           <p>Ajuda os jogadores a se encontrarem e iniciarem a conexão multiplayer. Depois da negociação, o jogo procura trocar dados diretamente entre os participantes.</p>
@@ -200,7 +200,7 @@
 
         <article class="service">
           <div class="service-top">
-            <span class="icon"><img src="https://cdn.r2.centralmacatuba.qzz.io/ARQUIVOS/IMAGENS/MCRAFT/P2P-PEERJS/logo_pequeno.png" alt="" loading="lazy" width="44" height="44"></span>
+            <span class="icon"><img src="https://cdn.centralmacatuba.qzz.io/ARQUIVOS/IMAGENS/MCRAFT/P2P-PEERJS/logo_pequeno.png" alt="" loading="lazy" width="44" height="44"></span>
             <h3>Sinalização PeerJS</h3>
           </div>
           <p>Serviço de compatibilidade para clientes antigos que ainda utilizam o sistema multiplayer PeerJS. Não substitui o relay Trystero.</p>
@@ -209,11 +209,47 @@
 
         <article class="service">
           <div class="service-top">
-            <span class="icon"><img src="https://cdn.r2.centralmacatuba.qzz.io/ARQUIVOS/IMAGENS/MCRAFT/PROXY/TEXTURE/logo_pequeno.png" alt="" loading="lazy" width="44" height="44"></span>
+            <span class="icon"><img src="https://cdn.centralmacatuba.qzz.io/ARQUIVOS/IMAGENS/MCRAFT/PROXY/TEXTURE/logo_pequeno.png" alt="" loading="lazy" width="44" height="44"></span>
             <h3>Proxy de texturas</h3>
           </div>
           <p>Intermedia de forma restrita o carregamento de texturas do Minecraft, ajudando o cliente a exibir elementos visuais dos jogadores.</p>
           <a href="https://texture.proxy.mcraft.centralmacatuba.qzz.io/" rel="noopener">texture.proxy.mcraft.centralmacatuba.qzz.io</a>
+        </article>
+
+        <article class="service">
+          <div class="service-top">
+            <span class="icon"><img src="https://cdn.centralmacatuba.qzz.io/ARQUIVOS/IMAGENS/MCRAFT/MODS/logo_pequeno.png" alt="" loading="lazy" width="44" height="44"></span>
+            <h3>Mcraft Mods</h3>
+          </div>
+          <p>Catálogo para descobrir modificações do Minecraft Web Client. Apresenta metadados e links para as fontes originais, sem hospedar ou redistribuir os mods.</p>
+          <a href="https://mods.mcraft.centralmacatuba.qzz.io/" rel="noopener">Explorar catálogo de mods ↗</a>
+        </article>
+
+        <article class="service">
+          <div class="service-top">
+            <span class="icon"><img src="https://cdn.centralmacatuba.qzz.io/ARQUIVOS/IMAGENS/MCRAFT/SIGNAL/logo_pequeno.png" alt="" loading="lazy" width="44" height="44"></span>
+            <h3>Mcraft Signal</h3>
+          </div>
+          <p>Recebe heartbeats autenticados de instâncias MWC Proxy e encaminha os dados ao Proxy Registry. O protocolo legado permanece desabilitado por padrão.</p>
+          <a href="https://signal.mcraft.centralmacatuba.qzz.io/health" rel="noopener">Verificar serviço Signal ↗</a>
+        </article>
+
+        <article class="service">
+          <div class="service-top">
+            <span class="icon"><img src="https://cdn.centralmacatuba.qzz.io/ARQUIVOS/IMAGENS/MCRAFT/NETWORK/logo_pequeno.png" alt="" loading="lazy" width="44" height="44"></span>
+            <h3>Mcraft Network</h3>
+          </div>
+          <p>Diretório público para descobrir proxies MWC e painel de proprietários integrado ao CM ID. Não transporta o tráfego do jogo: a conexão é feita diretamente ao proxy escolhido.</p>
+          <a href="https://network.mcraft.centralmacatuba.qzz.io/" rel="noopener">Abrir diretório de proxies ↗</a>
+        </article>
+
+        <article class="service">
+          <div class="service-top">
+            <span class="icon"><img src="https://cdn.centralmacatuba.qzz.io/ARQUIVOS/IMAGENS/MCRAFT/VOICE-CHAT/logo_pequeno.png" alt="" loading="lazy" width="44" height="44"></span>
+            <h3>Mcraft Voice Chat</h3>
+          </div>
+          <p>Backend privado de voz para o plugin Paper: autentica servidores, emite tokens LiveKit e aplica políticas persistentes de admissão e moderação.</p>
+          <a href="https://github.com/centralmacatuba/mcraft-voice-chat" rel="noopener">Conhecer o plugin Paper ↗</a>
         </article>
       </div>
     </section>
