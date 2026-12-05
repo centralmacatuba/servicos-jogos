@@ -206,7 +206,17 @@ jobs:
 
       - name: Deploy GX-Launcher fork
         if: always() && steps.validate-firebase.outcome == 'success' && hashFiles('external-sites/gx-launcher/index.html') != ''
-        run: firebase deploy --only hosting:gx-launcher --project centralmacatuba --non-interactive
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const config = JSON.parse(fs.readFileSync('firebase.json', 'utf8'));
+          const gxLauncher = config.hosting.find((site) => site.site === 'gx-launcher');
+          if (!gxLauncher) {
+            throw new Error('The direct Firebase site configuration for gx-launcher was not found.');
+          }
+          fs.writeFileSync('firebase.gx-launcher.json', JSON.stringify({ hosting: [gxLauncher] }, null, 2));
+          NODE
+          firebase deploy --config firebase.gx-launcher.json --only hosting --project centralmacatuba --non-interactive
 
       - name: Report unavailable external sites
         if: always()
