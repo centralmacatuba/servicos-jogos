@@ -5,30 +5,115 @@ on:
     branches:
       - principal
   workflow_dispatch:
+    inputs:
+      sync_forks:
+        description: Synchronize the four forks with their upstreams before deploying
+        required: true
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
+concurrency:
+  group: firebase-hosting-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+  sync-forks:
+    name: Synchronize fork
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.sync_forks)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repository: centralmacatuba/jsminecraft
+            branch: master
+          - repository: centralmacatuba/games-site
+            branch: main
+          - repository: centralmacatuba/tunnelrushtopvaz
+            branch: main
+          - repository: centralmacatuba/tgcofficial
+            branch: main
+    steps:
+      - name: Validate fork sync token
+        env:
+          FORKS_SYNC_TOKEN: ${{ secrets.FORKS_SYNC_TOKEN }}
+        run: |
+          if [ -z "$FORKS_SYNC_TOKEN" ]; then
+            echo "::error::Configure the FORKS_SYNC_TOKEN secret with Contents: Read and write access to the four fork repositories."
+            exit 1
+          fi
+
+      - name: Sync with upstream
+        env:
+          GH_TOKEN: ${{ secrets.FORKS_SYNC_TOKEN }}
+          REPOSITORY: ${{ matrix.repository }}
+          BRANCH: ${{ matrix.branch }}
+        run: |
+          gh api --method POST "repos/$REPOSITORY/merge-upstream" --field branch="$BRANCH"
+
   deploy:
-    name: Deploy all Firebase Hosting sites
+    name: Deploy all 19 Firebase Hosting sites
+    needs: sync-forks
+    if: always() && (needs.sync-forks.result == 'success' || needs.sync-forks.result == 'skipped' || needs.sync-forks.result == 'failure')
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - name: Checkout services repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Checkout JSMinecraft fork
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: centralmacatuba/jsminecraft
+          ref: master
+          path: external-sites/jsminecraft
+          persist-credentials: false
+
+      - name: Checkout Games Site fork
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: centralmacatuba/games-site
+          ref: main
+          path: external-sites/games-site
+          persist-credentials: false
+
+      - name: Checkout Tunnel Rush Top Vaz fork
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: centralmacatuba/tunnelrushtopvaz
+          ref: main
+          path: external-sites/tunnelrushtopvaz
+          persist-credentials: false
+
+      - name: Checkout TGCOfficial fork
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: centralmacatuba/tgcofficial
+          ref: main
+          path: external-sites/tgcofficial
+          persist-credentials: false
 
       - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@v2
+        uses: google-github-actions/auth@ba79af03959ebeac9769e648f473a284504d9193 # v2.1.10
         with:
-          credentials_json: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_CENTRALMACATUBA }}'
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_CENTRALMACATUBA }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeda8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install Firebase CLI
-        run: npm install --global firebase-tools
+        run: npm install --global firebase-tools@14.12.1
+
+      - name: Validate Firebase configuration
+        run: |
+          node -e "const c=require('./firebase.json'); if(c.hosting.length!==19) throw new Error('Expected 19 Hosting targets, got '+c.hosting.length); console.log('Validated '+c.hosting.length+' Hosting targets')"
+          for path in external-sites/jsminecraft external-sites/games-site external-sites/tunnelrushtopvaz external-sites/tgcofficial; do
+            test -f "$path/index.html" || { echo "::error::Missing $path/index.html"; exit 1; }
+          done
 
       - name: Deploy all Hosting targets
         run: firebase deploy --only hosting --project centralmacatuba --non-interactive
