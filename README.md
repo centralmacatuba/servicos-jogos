@@ -44,7 +44,7 @@ Os projetos mantidos diretamente neste repositório usam a branch `principal`. O
 - **GitHub Pages:** hospedagem estática complementar, com os projetos publicados em caminhos individuais; os links de acesso correspondentes estão na tabela acima.
 - **GitHub Actions:** no PR #7, o workflow passa a detectar mudanças por pasta e implantar somente o target Firebase correspondente. Alterações em `firebase.json` ou `.firebaserc` acionam os 15 sites internos; a implantação dos cinco sites externos permanece manual. Essas regras entram em vigor após o merge do PR.
 
-Para habilitar o workflow, configure no repositório o segredo `FIREBASE_SERVICE_ACCOUNT_CENTRALMACATUBA` com o JSON de uma conta de serviço autorizada no projeto Firebase `centralmacatuba`. No disparo manual pela branch `principal`, `sync_forks=true` sincroniza os forks e **não faz deploy**; revise os commits resultantes antes de executar novamente com `sync_forks=false`, que publica o estado atual. Pushes na branch `principal` continuam publicando automaticamente.
+Para habilitar os deploys, configure no repositório o segredo `FIREBASE_SERVICE_ACCOUNT_CENTRALMACATUBA` com o JSON de uma conta de serviço autorizada no projeto Firebase `centralmacatuba`. O workflow de deploy pode ser executado manualmente pela branch `principal` para publicar os 20 sites; pushes na branch `principal` continuam publicando automaticamente apenas os sites internos cujas pastas mudaram.
 
 Para os 15 projetos internos, cada plataforma deve apontar para a pasta correspondente indicada na tabela. Os cinco projetos externos são publicados a partir da raiz dos respectivos forks, sem sincronizar arquivos para dentro do monorepo. A implantação manual local de todos os 20 sites exige preencher primeiro os cinco diretórios externos:
 
@@ -72,7 +72,7 @@ Se os diretórios já existirem, atualize-os para as branches listadas na tabela
 
 ### Sincronização dos cinco forks
 
-O job `sync-forks` do workflow `.github/workflows/firebase-hosting.yml` mantém os forks alinhados aos respectivos upstreams sem sobrescrever alterações próprias:
+O workflow independente `.github/workflows/sync-forks.yml` mantém os forks alinhados aos respectivos upstreams sem sobrescrever alterações próprias:
 
 | Fork | Upstream | Branch |
 |---|---|---|
@@ -82,15 +82,15 @@ O job `sync-forks` do workflow `.github/workflows/firebase-hosting.yml` mantém 
 | [centralmacatuba/tgcofficial](https://github.com/centralmacatuba/tgcofficial) | [lolimcools/tgcofficial.github.io](https://github.com/lolimcools/tgcofficial.github.io) | `main` |
 | [centralmacatuba/GX-Launcher](https://github.com/centralmacatuba/GX-Launcher) | [XENOTECH-X/GX-Launcher](https://github.com/XENOTECH-X/GX-Launcher) | `main` |
 
-- A sincronização é exclusivamente manual pelo workflow, usando `sync_forks=true`. Não há sincronização agendada: isso evita incorporar e publicar alterações upstream sem revisão humana.
+- A sincronização é exclusivamente manual pelo workflow **Sync upstream forks** (arquivo `.github/workflows/sync-forks.yml`). Não há sincronização agendada: isso evita incorporar alterações upstream sem revisão humana.
 - Atenção: a sincronização atualiza diretamente a branch padrão de cada fork. Plataformas externas conectadas a essas branches (por exemplo, Vercel, Cloudflare Pages ou Netlify) podem iniciar seus próprios deploys automáticos. Para exigir revisão antes de qualquer publicação externa, desative o deploy automático nesses projetos ou use uma branch de publicação separada.
 - A sincronização usa a API oficial **Sync a fork** do GitHub, com atualização fast-forward/merge upstream. Não utiliza force push e não descarta commits próprios.
-- Cada fork é processado em job independente. Um conflito em um fork não impede a tentativa nos outros. A sincronização não inicia o deploy do Firebase; após revisar as alterações, execute separadamente o workflow com `sync_forks=false`.
+- Cada fork é processado em job independente. Um conflito em um fork não impede a tentativa nos outros. A sincronização não inicia nenhum deploy Firebase; após revisar as alterações, execute separadamente o workflow **Deploy Firebase Hosting** se quiser publicar os sites.
 - Quando o GitHub não consegue sincronizar por divergência conflitante, o job daquele fork falha para permitir intervenção manual; nenhum histórico é sobrescrito.
 - Configure o segredo `FORKS_SYNC_TOKEN` no repositório `centralmacatuba/servicos-jogos`. Use um Fine-grained PAT limitado aos cinco forks, com **Contents: Read and write**. Não use um token com acesso amplo à conta.
 - O segredo `FIREBASE_SERVICE_ACCOUNT_CENTRALMACATUBA` continua necessário para autenticar o deploy no projeto Firebase.
 
-Na execução manual de `Deploy Firebase Hosting`, selecione a branch `principal`. Com `sync_forks=true`, somente os forks são sincronizados. Depois de revisar os commits nos cinco repositórios, execute novamente com `sync_forks=false` para publicar. A sincronização não publica automaticamente os sites Firebase.
+Para sincronizar, execute manualmente **Sync upstream forks** na branch `principal`. Depois de revisar os commits nos cinco repositórios, execute separadamente **Deploy Firebase Hosting** caso queira publicar. Os dois workflows não acionam um ao outro.
 
 ## Observações
 
