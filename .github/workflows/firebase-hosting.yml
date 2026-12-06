@@ -4,6 +4,25 @@ on:
   push:
     branches:
       - principal
+    paths:
+      - 'minecraft/amplerlauncher/**'
+      - 'minecraft/astra/**'
+      - 'minecraft/classicube/**'
+      - 'minecraft/eaglercraft/**'
+      - 'minecraft/eaglercraft-dev/**'
+      - 'minecraft/eaglercraft-ir/**'
+      - 'minecraft/koneclient/**'
+      - 'minecraft/mcraft/**'
+      - 'minecraft/pixel/**'
+      - 'minecraft/scratch/**'
+      - 'minecraft/webwasm/**'
+      - 'tabuleiros/**'
+      - 'verdade-ou-desafio/**'
+      - 'brincadeiras/**'
+      - 'uno/**'
+      - 'firebase.json'
+      - '.firebaserc'
+      - '.github/workflows/firebase-hosting.yml'
   workflow_dispatch:
     inputs:
       sync_forks:
@@ -67,6 +86,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Checkout JSMinecraft fork
+        if: github.event_name == 'workflow_dispatch'
         id: checkout-jsminecraft
         continue-on-error: true
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -77,6 +97,7 @@ jobs:
           persist-credentials: false
 
       - name: Checkout Games Site fork
+        if: github.event_name == 'workflow_dispatch'
         id: checkout-games-site
         continue-on-error: true
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -87,6 +108,7 @@ jobs:
           persist-credentials: false
 
       - name: Checkout Tunnel Rush Top Vaz fork
+        if: github.event_name == 'workflow_dispatch'
         id: checkout-tunnelrush
         continue-on-error: true
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -97,6 +119,7 @@ jobs:
           persist-credentials: false
 
       - name: Checkout TGCOfficial fork
+        if: github.event_name == 'workflow_dispatch'
         id: checkout-tgcofficial
         continue-on-error: true
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -107,6 +130,7 @@ jobs:
           persist-credentials: false
 
       - name: Checkout GX-Launcher fork
+        if: github.event_name == 'workflow_dispatch'
         id: checkout-gx-launcher
         continue-on-error: true
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -115,6 +139,73 @@ jobs:
           ref: main
           path: external-sites/gx-launcher
           persist-credentials: false
+
+      - name: Detect changed site directories
+        id: filter
+        if: github.event_name == 'push'
+        uses: dorny/paths-filter@de90cc6fb38fc0963ad72b210f1f284cd68cea36 # v3
+        with:
+          filters: |
+            amplerlauncher:
+              - 'minecraft/amplerlauncher/**'
+              - 'firebase.json'
+              - '.firebaserc'
+            astra:
+              - 'minecraft/astra/**'
+              - 'firebase.json'
+              - '.firebaserc'
+            classicube:
+              - 'minecraft/classicube/**'
+              - 'firebase.json'
+              - '.firebaserc'
+            eaglercraft:
+              - 'minecraft/eaglercraft/**'
+              - 'firebase.json'
+              - '.firebaserc'
+            eaglercraft_dev:
+              - 'minecraft/eaglercraft-dev/**'
+              - 'firebase.json'
+              - '.firebaserc'
+            eaglercraft_ir:
+              - 'minecraft/eaglercraft-ir/**'
+              - 'firebase.json'
+              - '.firebaserc'
+            koneclient:
+              - 'minecraft/koneclient/**'
+              - 'firebase.json'
+              - '.firebaserc'
+            mcraft:
+              - 'minecraft/mcraft/**'
+              - 'firebase.json'
+              - '.firebaserc'
+            pixel:
+              - 'minecraft/pixel/**'
+              - 'firebase.json'
+              - '.firebaserc'
+            scratch:
+              - 'minecraft/scratch/**'
+              - 'firebase.json'
+              - '.firebaserc'
+            webwasm:
+              - 'minecraft/webwasm/**'
+              - 'firebase.json'
+              - '.firebaserc'
+            tabuleiros:
+              - 'tabuleiros/**'
+              - 'firebase.json'
+              - '.firebaserc'
+            verdade_ou_desafio:
+              - 'verdade-ou-desafio/**'
+              - 'firebase.json'
+              - '.firebaserc'
+            brincadeiras:
+              - 'brincadeiras/**'
+              - 'firebase.json'
+              - '.firebaserc'
+            uno:
+              - 'uno/**'
+              - 'firebase.json'
+              - '.firebaserc'
 
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@ba79af03959ebeac9769e648f473a284504d9193 # v2.1.10
@@ -181,31 +272,84 @@ jobs:
           console.log(`Validated ${hosting.length} Firebase Hosting configurations and all internal site entry points.`);
           NODE
 
-      - name: Deploy the 15 internal sites
-        run: >-
-          firebase deploy
-          --only hosting:amplerlauncher,hosting:astra-game-e0382,hosting:classicube,hosting:eaglercraft-site,hosting:eaglercraft-dev,hosting:eaglercraft-ir,hosting:koneclient,hosting:mcraft,hosting:pixel-game-c088a,hosting:scratch-game-b4d70,hosting:webwasm,hosting:tabuleiros,hosting:verdade-desafio-game,hosting:brincadeiras,hosting:uno-game
-          --project centralmacatuba
-          --non-interactive
+      - name: Deploy amplerlauncher
+        if: always() && steps.validate-firebase.outcome == 'success' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.amplerlauncher == 'true')
+        run: firebase deploy --only hosting:amplerlauncher --project centralmacatuba --non-interactive
+
+      - name: Deploy astra-game-e0382
+        if: always() && steps.validate-firebase.outcome == 'success' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.astra == 'true')
+        run: firebase deploy --only hosting:astra-game-e0382 --project centralmacatuba --non-interactive
+
+      - name: Deploy classicube
+        if: always() && steps.validate-firebase.outcome == 'success' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.classicube == 'true')
+        run: firebase deploy --only hosting:classicube --project centralmacatuba --non-interactive
+
+      - name: Deploy eaglercraft-site
+        if: always() && steps.validate-firebase.outcome == 'success' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.eaglercraft == 'true')
+        run: firebase deploy --only hosting:eaglercraft-site --project centralmacatuba --non-interactive
+
+      - name: Deploy eaglercraft-dev
+        if: always() && steps.validate-firebase.outcome == 'success' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.eaglercraft_dev == 'true')
+        run: firebase deploy --only hosting:eaglercraft-dev --project centralmacatuba --non-interactive
+
+      - name: Deploy eaglercraft-ir
+        if: always() && steps.validate-firebase.outcome == 'success' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.eaglercraft_ir == 'true')
+        run: firebase deploy --only hosting:eaglercraft-ir --project centralmacatuba --non-interactive
+
+      - name: Deploy koneclient
+        if: always() && steps.validate-firebase.outcome == 'success' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.koneclient == 'true')
+        run: firebase deploy --only hosting:koneclient --project centralmacatuba --non-interactive
+
+      - name: Deploy mcraft
+        if: always() && steps.validate-firebase.outcome == 'success' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.mcraft == 'true')
+        run: firebase deploy --only hosting:mcraft --project centralmacatuba --non-interactive
+
+      - name: Deploy pixel-game-c088a
+        if: always() && steps.validate-firebase.outcome == 'success' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.pixel == 'true')
+        run: firebase deploy --only hosting:pixel-game-c088a --project centralmacatuba --non-interactive
+
+      - name: Deploy scratch-game-b4d70
+        if: always() && steps.validate-firebase.outcome == 'success' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.scratch == 'true')
+        run: firebase deploy --only hosting:scratch-game-b4d70 --project centralmacatuba --non-interactive
+
+      - name: Deploy webwasm
+        if: always() && steps.validate-firebase.outcome == 'success' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.webwasm == 'true')
+        run: firebase deploy --only hosting:webwasm --project centralmacatuba --non-interactive
+
+      - name: Deploy tabuleiros
+        if: always() && steps.validate-firebase.outcome == 'success' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.tabuleiros == 'true')
+        run: firebase deploy --only hosting:tabuleiros --project centralmacatuba --non-interactive
+
+      - name: Deploy verdade-desafio-game
+        if: always() && steps.validate-firebase.outcome == 'success' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.verdade_ou_desafio == 'true')
+        run: firebase deploy --only hosting:verdade-desafio-game --project centralmacatuba --non-interactive
+
+      - name: Deploy brincadeiras
+        if: always() && steps.validate-firebase.outcome == 'success' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.brincadeiras == 'true')
+        run: firebase deploy --only hosting:brincadeiras --project centralmacatuba --non-interactive
+
+      - name: Deploy uno-game
+        if: always() && steps.validate-firebase.outcome == 'success' && (github.event_name == 'workflow_dispatch' || steps.filter.outputs.uno == 'true')
+        run: firebase deploy --only hosting:uno-game --project centralmacatuba --non-interactive
 
       - name: Deploy JSMinecraft fork
-        if: always() && steps.validate-firebase.outcome == 'success' && hashFiles('external-sites/jsminecraft/index.html') != ''
+        if: github.event_name == 'workflow_dispatch' && always() && steps.validate-firebase.outcome == 'success' && hashFiles('external-sites/jsminecraft/index.html') != ''
         run: firebase deploy --only hosting:jsminecraft --project centralmacatuba --non-interactive
 
       - name: Deploy Games Site fork
-        if: always() && steps.validate-firebase.outcome == 'success' && hashFiles('external-sites/games-site/index.html') != ''
+        if: github.event_name == 'workflow_dispatch' && always() && steps.validate-firebase.outcome == 'success' && hashFiles('external-sites/games-site/index.html') != ''
         run: firebase deploy --only hosting:games-site --project centralmacatuba --non-interactive
 
       - name: Deploy Tunnel Rush Top Vaz fork
-        if: always() && steps.validate-firebase.outcome == 'success' && hashFiles('external-sites/tunnelrushtopvaz/index.html') != ''
+        if: github.event_name == 'workflow_dispatch' && always() && steps.validate-firebase.outcome == 'success' && hashFiles('external-sites/tunnelrushtopvaz/index.html') != ''
         run: firebase deploy --only hosting:tunnelrush-game --project centralmacatuba --non-interactive
 
       - name: Deploy TGCOfficial fork
-        if: always() && steps.validate-firebase.outcome == 'success' && hashFiles('external-sites/tgcofficial/index.html') != ''
+        if: github.event_name == 'workflow_dispatch' && always() && steps.validate-firebase.outcome == 'success' && hashFiles('external-sites/tgcofficial/index.html') != ''
         run: firebase deploy --only hosting:tgcofficial --project centralmacatuba --non-interactive
 
       - name: Deploy GX-Launcher fork
-        if: always() && steps.validate-firebase.outcome == 'success' && hashFiles('external-sites/gx-launcher/index.html') != ''
+        if: github.event_name == 'workflow_dispatch' && always() && steps.validate-firebase.outcome == 'success' && hashFiles('external-sites/gx-launcher/index.html') != ''
         run: |
           node <<'NODE'
           const fs = require('node:fs');
