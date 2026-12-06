@@ -37,7 +37,7 @@ concurrency:
 jobs:
   deploy:
     name: Deploy 20 Firebase Hosting sites
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/principal')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout services repository
