@@ -24,12 +24,6 @@ on:
       - '.firebaserc'
       - '.github/workflows/firebase-hosting.yml'
   workflow_dispatch:
-    inputs:
-      sync_forks:
-        description: Synchronize the five forks only (review their updates before deploying)
-        required: true
-        type: boolean
-        default: true
 
 permissions:
   contents: read
@@ -41,45 +35,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  sync-forks:
-    name: Synchronize fork (manual, no deployment)
-    if: github.event_name == 'workflow_dispatch' && inputs.sync_forks && github.ref == 'refs/heads/principal'
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - repository: centralmacatuba/jsminecraft
-            branch: master
-          - repository: centralmacatuba/games-site
-            branch: main
-          - repository: centralmacatuba/tunnelrushtopvaz
-            branch: main
-          - repository: centralmacatuba/tgcofficial
-            branch: main
-          - repository: centralmacatuba/GX-Launcher
-            branch: main
-    steps:
-      - name: Validate fork sync token
-        env:
-          FORKS_SYNC_TOKEN: ${{ secrets.FORKS_SYNC_TOKEN }}
-        run: |
-          if [ -z "$FORKS_SYNC_TOKEN" ]; then
-            echo "::error::Configure FORKS_SYNC_TOKEN with Contents: Read and write access to the five fork repositories."
-            exit 1
-          fi
-
-      - name: Sync with upstream
-        env:
-          GH_TOKEN: ${{ secrets.FORKS_SYNC_TOKEN }}
-          REPOSITORY: ${{ matrix.repository }}
-          BRANCH: ${{ matrix.branch }}
-        run: |
-          gh api --method POST "repos/$REPOSITORY/merge-upstream" --field branch="$BRANCH"
-
   deploy:
     name: Deploy 20 Firebase Hosting sites
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.sync_forks && github.ref == 'refs/heads/principal')
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout services repository
