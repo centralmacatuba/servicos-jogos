@@ -37,12 +37,12 @@ Os projetos mantidos diretamente neste repositório usam a branch `principal`. O
 
 ## Deploys e sincronização
 
-- **Vercel:** plataforma principal e deploy automático pela branch `principal`.
-- **CloudFlare Pages:** cópia de redundância do mesmo código.
-- **Netlify:** projetos conectados ao GitHub, com deploy automático pela branch `main`.
+- **Vercel:** os 15 projetos internos estão configurados com a pasta raiz correspondente e a opção de ignorar deploys quando não há alterações na pasta do projeto ou nas dependências detectadas.
+- **Cloudflare Pages:** os 15 projetos internos mantêm a pasta raiz correspondente e agora usam Build Watch Paths específicos para cada diretório.
+- **Netlify:** os 15 projetos estão conectados ao GitHub; a configuração de Build Ignore/paths ainda precisa ser aplicada diretamente no Netlify, pois a integração disponível nesta sessão não oferece uma operação para alterar as configurações de build.
 - **Firebase Hosting:** cópia publicada no projeto Firebase `centralmacatuba`.
 - **GitHub Pages:** hospedagem estática complementar, com os projetos publicados em caminhos individuais; os links de acesso correspondentes estão na tabela acima.
-- **GitHub Actions:** o workflow `.github/workflows/firebase-hosting.yml` publica os 20 sites definidos em `firebase.json` em cada push na `principal` e também permite deploy manual. Os 15 sites internos são publicados primeiro; cada um dos cinco sites externos é obtido em checkout temporário e implantado separadamente, para que a falha de um fork não bloqueie os demais.
+- **GitHub Actions:** no PR #7, o workflow passa a detectar mudanças por pasta e implantar somente o target Firebase correspondente. Alterações em `firebase.json` ou `.firebaserc` acionam os 15 sites internos; a implantação dos cinco sites externos permanece manual. Essas regras entram em vigor após o merge do PR.
 
 Para habilitar o workflow, configure no repositório o segredo `FIREBASE_SERVICE_ACCOUNT_CENTRALMACATUBA` com o JSON de uma conta de serviço autorizada no projeto Firebase `centralmacatuba`. No disparo manual pela branch `principal`, `sync_forks=true` sincroniza os forks e **não faz deploy**; revise os commits resultantes antes de executar novamente com `sync_forks=false`, que publica o estado atual. Pushes na branch `principal` continuam publicando automaticamente.
 
