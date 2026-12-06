@@ -1,6 +1,8 @@
 name: Sync upstream forks
 
 on:
+  schedule:
+    - cron: "23 7 * * 1"
   workflow_dispatch:
 
 permissions:
