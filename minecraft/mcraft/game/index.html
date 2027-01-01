@@ -88,11 +88,6 @@
             }
 
             if (window.navigator.maxTouchPoints > 1) window.location.hash = '#dev'
-            if (window.navigator.serviceWorker && loader.style.opacity !== '0') {
-              window.navigator.serviceWorker.getRegistrations().then(registrations => {
-                registrations.forEach(registration => registration.unregister())
-              })
-            }
             window.lastError = errorOrMessage instanceof Error ? errorOrMessage : new Error(errorOrMessage)
           }
           window.addEventListener('unhandledrejection', (e) => onError(e.reason, true))
@@ -239,7 +234,7 @@
     <meta property="og:title" content="Minecraft Web Client" />
     <meta property="og:type" content="website" />
     <meta name="format-detection" content="telephone=no">
-  <meta charset="UTF-8"><link href="./static/css/196.0ca953c8.css" rel="stylesheet"><link href="./static/css/index.943d9b3a.css" rel="stylesheet"><link rel="manifest" crossorigin="anonymous" href="manifest.json"><link rel="favicon" href="favicon.png"><link rel="icon" type="image/png" href="favicon.png"><meta property="og:image" content="favicon.png"></head>
+  <meta charset="UTF-8"><link href="./static/css/672.de90e9fb.css" rel="stylesheet"><link href="./static/css/index.407360c3.css" rel="stylesheet"><link rel="manifest" crossorigin="anonymous" href="manifest.json"><link rel="favicon" href="favicon.png"><link rel="icon" type="image/png" href="favicon.png"><meta property="og:image" content="favicon.png"></head>
   <body>
     <!-- #game-ui is moved into the canvas as one panel during VR sessions, keep in-game UI inside it -->
     <div id="game-ui">
@@ -248,5 +243,5 @@
       <div id="ui-portals"></div>
     </div>
     <!-- inject script -->
-  <script defer src="./static/js/lib-polyfill.4d7556d0.js"></script><script defer src="./static/js/lib-react.2ae75c39.js"></script><script defer src="./static/js/749.d37b6ce6.js"></script><script defer src="./static/js/196.ad6e0e7e.js"></script><script defer src="./static/js/index.fcb110aa.js"></script></body>
+  <script defer src="./static/js/lib-polyfill.b0fbdb1e.js"></script><script defer src="./static/js/lib-react.2ae75c39.js"></script><script defer src="./static/js/735.57853b05.js"></script><script defer src="./static/js/672.effd2c83.js"></script><script defer src="./static/js/index.6e7fab42.js"></script></body>
 </html>
