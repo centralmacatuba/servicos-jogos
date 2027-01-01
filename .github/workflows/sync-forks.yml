@@ -17,15 +17,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - repository: centralmacatuba/jsminecraft
+          - repository: central-macatuba/jsminecraft
             branch: master
-          - repository: centralmacatuba/games-site
+          - repository: central-macatuba/games-site
             branch: main
-          - repository: centralmacatuba/tunnelrushtopvaz
+          - repository: central-macatuba/tunnelrushtopvaz
             branch: main
-          - repository: centralmacatuba/tgcofficial
+          - repository: central-macatuba/tgcofficial
             branch: main
-          - repository: centralmacatuba/GX-Launcher
+          - repository: central-macatuba/GX-Launcher
             branch: main
     steps:
       - name: Validate fork sync token
