@@ -88,13 +88,13 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout Central Macatuba repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: principal
           fetch-depth: 0
 
       - name: Set up Emscripten
-        uses: mymindstorm/setup-emsdk@v14
+        uses: mymindstorm/setup-emsdk@6ab9eb1bda2574c4ddb79809fc9247783eaf9021 # v14
         with:
           version: 3.1.74
           actions-cache-folder: emsdk-cache
